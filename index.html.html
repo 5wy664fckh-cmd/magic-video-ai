@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17172b">
+<title>Magic Video AI – zdarma</title>
+<style>
+:root{--bg:#10111f;--panel:#1b1d32;--panel2:#242741;--text:#f7f7ff;--muted:#b7bad1;--accent:#9b8cff;--accent2:#67d8c0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#28254c 0,#10111f 55%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:980px;margin:auto;padding:22px 16px 50px}.hero{text-align:center;padding:24px 8px 18px}.logo{font-size:44px}.hero h1{font-size:clamp(28px,6vw,44px);margin:4px 0}.hero p{color:var(--muted);margin:0 auto;max-width:650px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:rgba(27,29,50,.95);border:1px solid #383b5d;border-radius:18px;padding:18px;box-shadow:0 12px 35px #0003}.wide{grid-column:1/-1}h2{font-size:19px;margin:0 0 12px}label{display:block;color:var(--muted);font-size:14px;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #454968;border-radius:11px;background:#111326;color:var(--text);padding:12px;font:inherit}textarea{min-height:110px;resize:vertical}button{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#17152b;font-weight:750;font-size:15px;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#373a59;color:white}button.green{background:var(--accent2)}button:disabled{opacity:.45;cursor:not-allowed}.hint{font-size:13px;color:var(--muted)}.preview{aspect-ratio:9/16;max-height:430px;margin:auto;width:min(100%,242px);border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(#7ac7ee 0 55%,#e8f4ff 55% 67%,#72b77b 67%);border:5px solid #30334e;display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:18px 12px;color:#17233c}.sun{position:absolute;width:55px;height:55px;border-radius:50%;background:#ffe58a;right:24px;top:24px;box-shadow:0 0 30px #fff8}.sceneEmoji{font-size:84px;z-index:1;margin-top:auto;margin-bottom:auto;filter:drop-shadow(0 5px 2px #0002)}.sceneTitle{z-index:2;background:#ffffffd9;border-radius:12px;padding:10px;font-weight:800}.sceneSub{z-index:2;font-size:13px;background:#ffffffc9;border-radius:9px;padding:7px;margin-top:8px}.progress{height:8px;background:#363954;border-radius:9px;overflow:hidden;margin:12px 0}.progress>div{height:100%;width:0;background:var(--accent2);transition:width .2s}.sceneList{display:grid;gap:8px}.scene{background:#121528;border:1px solid #373a59;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center}.scene b{font-size:25px}.scene small{color:var(--muted)}.status{color:var(--accent2);min-height:24px}.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:15px}}
+</style>
+</head>
+<body><main>
+<header class="hero"><div class="logo">🎬🐶</div><h1>Magic Video AI</h1><p>Bezplatný start pro krátké kreslené příběhy. Vytvoř scénář, připrav scény, přehraj anglický hlas a nahraj jednoduché animované video.</p></header>
+<div class="grid">
+<section class="panel">
+<h2>1. Vymysli příběh</h2>
+<label for="topic">Téma videa</label><input id="topic" value="Max finds Santa's lost Christmas bag" placeholder="Např. Max zachrání Vánoce">
+<label for="style">Styl příběhu</label><select id="style"><option value="christmas">Vánoční dobrodružství</option><option value="fun">Veselé dobrodružství</option><option value="kind">Příběh o přátelství</option></select>
+<label for="duration">Délka</label><select id="duration"><option value="20">20 sekund</option><option value="30" selected>30 sekund</option><option value="45">45 sekund</option><option value="60">60 sekund</option></select>
+<button id="make" class="green">✨ Vytvořit scénář a scény</button>
+<p class="hint">Tato bezplatná verze používá připravené příběhové šablony. Nepotřebuje API klíč.</p>
+</section>
+<section class="panel">
+<h2>2. Náhled videa</h2>
+<div class="preview" id="preview"><div class="sun"></div><div class="sceneTitle" id="previewTitle">Max's Christmas Adventure</div><div class="sceneEmoji" id="previewEmoji">🐶🎁</div><div class="sceneSub" id="previewSub">A magical story begins…</div></div>
+<div class="progress"><div id="bar"></div></div><div class="status" id="status">Připraveno.</div>
+</section>
+<section class="panel wide">
+<h2>3. Scénář v angličtině</h2>
+<textarea id="script" placeholder="Tady se objeví anglický scénář. Můžeš ho upravit."></textarea>
+<button id="voice">🔊 Přehrát anglický hlas</button><button id="stopVoice" class="secondary">Zastavit hlas</button>
+<p class="hint">Hlas využívá vestavěný hlas zařízení/prohlížeče. Dostupné hlasy se liší podle zařízení.</p>
+</section>
+<section class="panel wide">
+<h2>4. Jednotlivé scény</h2><div id="scenes" class="sceneList"><p class="hint">Nejdřív klikni na „Vytvořit scénář a scény“.</p></div>
+<button id="record" class="green" disabled>▶ Vytvořit video</button><a id="download" hidden style="color:#9bdbd0;margin-left:10px">Stáhnout vytvořené video</a>
+<p class="hint">Video se nahrává přímo v prohlížeči. Podle zařízení se stáhne jako MP4 nebo WebM.</p>
+</section>
+</div>
+<p class="footer">Magic Video AI – bezplatná startovní verze. Videa jsou jednoduché animované scény, nikoli plnohodnotná AI animace postav.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let storyScenes=[],recording=false,recorder=null,chunks=[],animTimer=null;
+const packs={
+ christmas:[
+  ["🐶","A puppy named Max","Max is a curious little puppy who loves Christmas."],
+  ["❄️","A snowy surprise","One snowy morning, Max discovers a big red bag in the snow."],
+  ["🎁","The missing presents","The bag is full of presents, but Santa is nowhere to be seen."],
+  ["🦌","A helpful friend","Max follows tiny hoofprints and meets a friendly reindeer."],
+  ["🎅","Christmas is saved","Together, they bring the presents back to Santa just in time."],
+  ["🌟","A special reward","Santa thanks Max, and the little puppy gets a gift of his own."]
+ ],
+ fun:[
+  ["🐶","Meet Max","Max is a playful puppy who is always ready for an adventure."],
+  ["🌳","A strange sound","One day, Max hears a funny sound coming from the forest."],
+  ["🦊","A new friend","He discovers a little fox who needs help finding the way home."],
+  ["🧭","The big adventure","Max and the fox follow a winding path through the woods."],
+  ["🏡","Home at last","They finally find the fox's home and celebrate together."],
+  ["🐾","Best friends","Max learns that the best adventures are shared with friends."]
+ ],
+ kind:[
+  ["🐶","A lonely puppy","Max notices a little bird sitting alone on a branch."],
+  ["🐦","A little problem","The bird cannot find its family in the big garden."],
+  ["🌼","Let's help","Max gently searches the garden with his new friend."],
+  ["🦋","A clue","A butterfly shows them the way to a tall old tree."],
+  ["🐤","Together again","The little bird finds its family waiting in the nest."],
+  ["☀️","A happy ending","Max is happy because a small act of kindness made a big difference."]
+ ]};
+function makeStory(){
+ const topic=$("topic").value.trim()||"Max's little adventure";
+ const pack=packs[$("style").value]; const count=Math.max(3,Math.min(6,Math.ceil(Number($("duration").value)/10)));
+ storyScenes=pack.slice(0,count).map((s,i)=>({emoji:s[0],title:s[1],line:s[2]}));
+ const intro=topic.toLowerCase().includes("max")?`Today, Max is going on a wonderful adventure. ${storyScenes[0].line}`:`Today, our story is about ${topic}. ${storyScenes[0].line}`;
+ $("script").value=[intro,...storyScenes.slice(1).map(s=>s.line),"And that is how Max discovered that every adventure can become a wonderful memory. The end!"].join("\n\n");
+ $("scenes").innerHTML=storyScenes.map((s,i)=>`<div class="scene"><b>${s.emoji}</b><div><strong>Scene ${i+1}: ${s.title}</strong><br><small>${s.line}</small></div></div>`).join("");
+ $("record").disabled=false;showScene(0);$("status").textContent="Scénář je připraven. Můžeš ho upravit.";
+}
+function showScene(i){const s=storyScenes[i];if(!s)return;$("previewEmoji").textContent=s.emoji;$("previewTitle").textContent=s.title;$("previewSub").textContent=s.line;$("bar").style.width=((i+1)/storyScenes.length*100)+"%";}
+$("make").onclick=makeStory;
+$("voice").onclick=()=>{if(!("speechSynthesis"in window)){alert("Tento prohlížeč nepodporuje hlasové čtení.");return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance($("script").value);u.lang="en-US";u.rate=.92;let voices=speechSynthesis.getVoices();u.voice=voices.find(v=>v.lang==="en-US")||voices.find(v=>v.lang.startsWith("en"))||null;speechSynthesis.speak(u);};
+$("stopVoice").onclick=()=>speechSynthesis.cancel();
+function canvasFrame(ctx,w,h,scene,idx,total,caption){
+ const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#77c9f0");sky.addColorStop(.65,"#d7efff");sky.addColorStop(.66,"#9ed18c");sky.addColorStop(1,"#4c9a69");ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle="#ffe58a";ctx.beginPath();ctx.arc(w*.78,h*.16,Math.min(w,h)*.07,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#fff";for(let j=0;j<4;j++){let x=(j*137+40)%w,y=80+(j%2)*75;ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.arc(x+25,y-7,28,0,Math.PI*2);ctx.arc(x+50,y,20,0,Math.PI*2);ctx.fill();}
+ ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(w/2,h*.67,w*.29,h*.13,0,0,Math.PI*2);ctx.fill();
+ ctx.font=`${Math.floor(w*.32)}px system-ui`;ctx.textAlign="center";ctx.fillText(scene.emoji,w/2,h*.69);
+ ctx.fillStyle="#17233c";ctx.textAlign="center";ctx.font=`bold ${Math.floor(w*.065)}px system-ui`;wrapText(ctx,scene.title,w/2,h*.84,w*.84,Math.floor(w*.08));
+ ctx.fillStyle="rgba(255,255,255,.92)";roundRect(ctx,w*.07,h*.88,w*.86,h*.085,18);ctx.fillStyle="#17233c";ctx.font=`${Math.floor(w*.035)}px system-ui`;wrapText(ctx,caption,w/2,h*.91,w*.78,Math.floor(w*.043));
+ ctx.fillStyle="rgba(20,25,55,.7)";ctx.font=`${Math.floor(w*.025)}px system-ui`;ctx.fillText(`${idx+1} / ${total}`,w/2,h*.985);
+}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){let words=text.split(" "),line="",lines=[];for(let word of words){let test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);lines.slice(0,3).forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
+$("record").onclick=async()=>{
+ if(!storyScenes.length)return;
+ const canvas=document.createElement("canvas"),w=720,h=1280;canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");
+ const stream=canvas.captureStream(24);let mime=["video/mp4;codecs=h264","video/webm;codecs=vp9","video/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"";
+ if(!window.MediaRecorder){alert("Nahrávání videa tento prohlížeč nepodporuje.");return;}
+ try{recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);}catch(e){alert("Tento prohlížeč neumí vytvořit video.");return;}
+ chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+ recorder.onstop=()=>{let type=recorder.mimeType||"video/webm",blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob),a=$("download");a.href=url;a.download="magic-video."+(type.includes("mp4")?"mp4":"webm");a.hidden=false;a.textContent="⬇ Stáhnout video";$("status").textContent="Hotovo! Video je připravené ke stažení.";stream.getTracks().forEach(t=>t.stop());};
+ $("record").disabled=true;$("download").hidden=true;recorder.start();let i=0,framesPerScene=120;
+ const draw=()=>{let s=storyScenes[i];showScene(i);canvasFrame(ctx,w,h,s,i,storyScenes.length,s.line);};
+ draw();animTimer=setInterval(()=>{if(i<storyScenes.length-1){i++;draw();}else{clearInterval(animTimer);setTimeout(()=>recorder.stop(),800);}},2000);
+ $("status").textContent="Vytvářím video…";setTimeout(()=>$("record").disabled=false,storyScenes.length*2000+1500);
+};
+makeStory();
+</script></body></html>
